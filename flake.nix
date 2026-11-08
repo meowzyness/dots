@@ -13,6 +13,12 @@
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 
+		nix-on-droid = {
+			url = "github:nix-community/nix-on-droid";
+			inputs.nixpkgs.follows = "nixpkgs";
+			inputs.home-manager.follows = "home-manager";
+		};
+
 		stylix = {
 			url = "github:nix-community/stylix";
 			inputs.nixpkgs.follows = "nixpkgs";
@@ -82,6 +88,22 @@
 			surf   = mkHost "surf";
 			labrat = mkHost "labrat";
 			usb    = mkHost "usb";
+
+			
 		};
+
+		nixOnDroidConfigurations.pixel =
+		    inputs.nix-on-droid.lib.nixOnDroidConfiguration {
+				pkgs = nixpkgs.legacyPackages."aarch64-linux";
+				extraSpecialArgs = { inherit inputs; };
+
+			    modules = [
+					# inputs.stylix.nixOnDroidModules.stylix
+			    	./hosts/pixel/nix-on-droid.nix
+			    	{
+						home-manager.extraSpecialArgs = { inherit inputs; };
+					}
+				];
+		    };
 	};
 }
