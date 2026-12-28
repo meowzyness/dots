@@ -4,10 +4,11 @@
 	[
 		# GUI
 		ayugram-desktop
-		yandex-music
+		# yandex-music
 		godot
 		obsidian
 		amnezia-vpn
+		clash-verge-rev
 	];
 
 	programs.mpv = {

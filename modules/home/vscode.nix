@@ -1,8 +1,8 @@
-{ ... }:
+{ pkgs, lib, ... }:
 {
-	profiles.default.programs.vscode = {
+	programs.vscode = {
 		enable = true;
-		userSettings = {
+		profiles.default.userSettings = {
 			"asm-code-lens.assembler" = "nasm (x86)";
 
 			"files.associations" = {
@@ -15,10 +15,14 @@
 				"*.qrc" = "qt-core.qrcEditor";
 			};
 
+			"keyboard.dispatch" = "keyCode";
 			"workbench.startupEditor" = "none";
 			"workbench.browser.showInTitleBar" = false;
+			"chat.tips.enabled" = false;
 			"chat.titleBar.openInAgentsWindow.enabled" = false;
 			"chat.titleBar.signIn.enabled" = false;
+			"chat.agentHost.codexAgent.enabled" = true;
+			"chat.editor.codex.preferAgentHost" = true;
 			"workbench.navigationControl.enabled" = false;
 			"workbench.sideBar.location" = "right";
 			"telemetry.feedback.enabled" = false;
@@ -31,6 +35,24 @@
 			"editor.detectIndentation" = false;
 			"editor.renderWhitespace" = "trailing";
 			"workbench.layoutControl.enabled" = false;
+
+
+			"terminal.integrated.fontSize" = lib.mkForce 14;
+
+			"[nix]" = {
+				"editor.tabSize" = 4;
+					"editor.insertSpaces" = false;
+			};
+			"nix.enableLanguageServer" = true;
+			"nix.serverPath" = "${pkgs.nixd}/bin/nixd";
+#			"nix.serverSettings" = {
+#				nixd = {
+#					formatting.command = [ "nixfmt" ];
+#
+#					options.nixos.expr =
+#						''(builtins.getFlake "/path/to/your/flake").nixosConfigurations.HOST.options'';
+#				};
+#			};
 		};
 	};
 }

@@ -3,7 +3,6 @@
 	imports = [
 		inputs.disko.nixosModules.disko
 		./disk.nix
-		./test.nix
 
 		../../modules/system/portable.nix
 		../../modules/system/laptop.nix
@@ -36,7 +35,7 @@
 
 	# leave out home modules
 	home-manager.users.meowzy.disabledModules = [
-		../../modules/home/apps.nix  # heavy
+		../../modules/home/apps.nix
 	];
 
 	# for GParted and other root guis

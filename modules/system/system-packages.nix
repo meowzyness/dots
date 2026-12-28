@@ -1,10 +1,13 @@
-{  pkgs, ... }:
+{ pkgs, ... }:
 {
 	programs.appimage = {
 		enable = true;
 		binfmt = true;
 		package = pkgs.appimage-run.override {
-			extraPkgs = pkgs: [ pkgs.libepoxy ];
+			extraPkgs = pkgs: [
+				pkgs.libepoxy
+				pkgs.libgpg-error
+			];
 		};
 	};
 
@@ -68,8 +71,8 @@
 
 
 	nixpkgs.config = {
-		allowBroken = true; # idc i just want it to build
 		allowUnfree = true;
+		allowBroken = true; # idc i just want it to build
 
 		# temporary
 		problems.handlers = {

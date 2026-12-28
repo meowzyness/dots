@@ -1,9 +1,9 @@
-{ pkgs, ... }:
+{ ... }:
 {
 	programs.fish = {
 		enable = true;
 
-		plugins = [ ];
+		# plugins = [ ];
 
 		loginShellInit = ''
 			doas chronyc makestep 1>/dev/null

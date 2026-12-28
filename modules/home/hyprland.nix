@@ -19,7 +19,7 @@ let
 		{
 			_args = [
 				"hyprland.start"
-				(lua ''
+				(lua '' -- lua
 					function()
 						${renderCalls commands}
 					end
@@ -161,11 +161,11 @@ in
 				};
 
 				scrolling = {
-					column_width = 0.9;
+					column_width = 1;
 					fullscreen_on_one_column = true;
 					direction = "right";
 					wrap_focus = true;
-# 					focus_fit_method = 0;
+					focus_fit_method = 0;
 				};
 
 				decoration = {
@@ -222,7 +222,9 @@ in
 			on = [
 				(startup [
 					(exec_cmd "noctalia -d")
-					(exec_cmd "clash-verge-service")
+					# (exec_cmd "qs -p ~/files/projects/shell")
+					(exec_cmd "doas AmneziaVPN-service")
+					(exec_cmd "AmneziaVPN")
 					(exec_cmd "foot -s")
 				])
 			];
@@ -302,6 +304,9 @@ in
 
 				(bind "SUPER + Z"
 				(exec "zen-beta"))
+
+				(bind "SUPER + C"
+				(exec "code"))
 
 				(bind "SUPER + P"
 				(exec "hyprpicker | wl-copy"))

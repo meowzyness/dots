@@ -71,7 +71,7 @@
 				modules = [
 					{ nixpkgs.hostPlatform = "x86_64-linux"; }
 					inputs.stylix.nixosModules.stylix
-					inputs.hyprland.nixosModules.default
+					# inputs.hyprland.nixosModules.default
 
 					home-manager.nixosModules.home-manager
 					{
