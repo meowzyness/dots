@@ -6,14 +6,16 @@
 		ayugram-desktop
 		yandex-music
 		godot
-		vscode
 		obsidian
+		amnezia-vpn
 	];
 
 	programs.mpv = {
 		enable = true;
 		scripts = [ pkgs.mpvScripts.mpris ];
 	};
+
+	programs.vscode.enable = true;
 
 	imports = [ inputs.nixcord.homeModules.nixcord ];
 

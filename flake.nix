@@ -88,8 +88,6 @@
 			surf   = mkHost "surf";
 			labrat = mkHost "labrat";
 			usb    = mkHost "usb";
-
-			
 		};
 
 		nixOnDroidConfigurations.pixel =

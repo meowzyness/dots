@@ -7,8 +7,8 @@
 			{
 				hostName = "labrat";
 				system = "x86_64-linux";
-				sshUser = "tonic";
-				sshKey = "/root/.ssh/id_ed25519";
+				sshUser = "meowzy";
+# 				sshKey = "/home/meowzy/.ssh/id_ed25519";
 				maxJobs = 8;
 				speedFactor = 2;
 				supportedFeatures = [ "nixos-test" "benchmark" "big-parallel" "kvm" ];

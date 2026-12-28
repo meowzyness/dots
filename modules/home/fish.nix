@@ -65,13 +65,14 @@
 
 			tf = # Throw away packages using Fzf
 			''
-				lspacs | grep "$argv" | fz --preview "nix profile list --json | jq -C '{\"{}\" : .elements.\"{}\"}'" | read -l input; delete $input
+				lspacs | grep "$argv" | fz --preview "nix profile list --json | jq -C '{\"{}\" : .elements.\"{}\"}'" | read -l input
+				test -n $input && delete $input
 				test $status -eq 0 && tf
 			'';
 
 
 			### NAVIGATION ########################################################################################################################################################################################
-			edit = "flow $argv";
+			edit = "$EDITOR $argv";
 			copy = "cp -rv $argv";
 			move = "mv -fv $argv";
 			create = "mkdir -p $argv";
@@ -140,7 +141,7 @@
 			zf = # zoxide and fzf
 			''
 				test -z "$argv" || zx $argv
-				set -l path (ez -a | fz --preview 'pv (get_filename_only {})' | get_filename_only)
+				set -l path (ez -aa | fz --preview 'pv (get_filename_only {})' | get_filename_only)
 				test "$status" -ne 0 && return
 				test -d "$path" && zf "$path"
 				test -f "$path" && edit "$path"

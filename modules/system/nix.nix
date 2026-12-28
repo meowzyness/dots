@@ -28,7 +28,7 @@
 
 			trusted-users = [
 				"root"
-				"tonic"
+				"meowzy"
 				"@wheel"
 			];
 
